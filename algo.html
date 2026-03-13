@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préparation CRPE : Algorithmique et Programmation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Animations fluides pour l'interface */
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- En-tête -->
+    <header class="max-w-3xl w-full text-center mb-8">
+        <h1 class="text-3xl font-bold text-blue-900 mb-2">Préparation CRPE : Technologie</h1>
+        <p class="text-lg text-slate-600">Module : Repérer et comprendre la communication et la gestion de l'information (Algorithmes et Programmation)</p>
+    </header>
+
+    <!-- Conteneur principal de l'application -->
+    <main id="app-container" class="max-w-3xl w-full bg-white rounded-xl shadow-lg overflow-hidden border border-slate-200 fade-in">
+        <!-- Le contenu sera injecté ici par JavaScript -->
+    </main>
+
+    <script>
+        // --- DONNÉES PÉDAGOGIQUES (Basées sur les documents fournis) ---
+        const quizData = [
+            {
+                type: 'mcq',
+                question: "Qu'est-ce qu'un algorithme au sens strict ?",
+                options: [
+                    "Un langage de programmation compréhensible uniquement par une machine.",
+                    "Une suite d'instructions précises et structurées qui décrit la manière de résoudre un problème.",
+                    "Une carte électronique programmable utilisée dans les écoles.",
+                    "Le code final mémorisé dans un robot pédagogique."
+                ],
+                correctAnswer: 1,
+                hint: "Pensez à une recette de cuisine : c'est une méthode, indépendante de l'outil qui va la réaliser.",
+                feedback: {
+                    knowledge: "Un algorithme est avant tout un concept logique. Il s'agit d'une méthode de résolution de problème étape par étape. En pédagogie (notamment au cycle 3), on distingue bien l'algorithme (la conception, souvent faite sur papier ou à l'oral) du programme informatique (la traduction de cet algorithme dans un langage pour la machine)."
+                }
+            },
+            {
+                type: 'order',
+                question: "Reconstituez l'algorithme de la pâte à crêpes en ordonnant chronologiquement ces instructions :",
+                items: [
+                    "Mélanger délicatement avec un fouet en ajoutant au fur et à mesure le lait.",
+                    "Former un puits.",
+                    "Faire cuire les crêpes à feu doux.",
+                    "Mettre la farine dans une terrine.",
+                    "Mettre les œufs entiers, le sucre, l'huile et le beurre."
+                ],
+                correctOrder: [3, 1, 4, 0, 2], // Index des items dans le bon ordre
+                hint: "Les algorithmes exigent une chronologie stricte. On commence par l'ingrédient principal sec, on crée un espace, on ajoute les autres ingrédients, on mélange, puis on cuit.",
+                feedback: {
+                    knowledge: "Cet exercice illustre une notion clé pour les élèves : la séquentialité. Si l'ordre des instructions d'un algorithme est modifié, le résultat attendu ne sera pas atteint (le problème n'est pas résolu). Une recette de cuisine est un excellent point de départ didactique pour introduire l'algorithmique sans ordinateur (activité débranchée)."
+                }
+            },
+            {
+                type: 'mcq',
+                question: "Quels sont les connecteurs logiques principalement utilisés pour introduire des décisions dans une description textuelle d'algorithme ?",
+                options: [
+                    "Et, Ou, Donc, Or, Ni, Car",
+                    "Plus, Moins, Fois, Divisé",
+                    "Si, Alors, Sinon, Tant que",
+                    "Avant, Après, Pendant, Jusqu'à"
+                ],
+                correctAnswer: 2,
+                hint: "Ces connecteurs permettent de créer des conditions et des boucles.",
+                feedback: {
+                    knowledge: "Les mots 'Si, Alors, Sinon' introduisent des structures conditionnelles (faire un choix selon une situation). 'Tant que' introduit une structure itérative (une boucle). Comprendre ces structures est essentiel au CRPE car elles constituent la base de la pensée informatique exigée dans les programmes scolaires."
+                }
+            },
+            {
+                type: 'mcq',
+                question: "Lisez cet algorithme : « Si il fait froid dehors, Alors je mets un pull, Sinon je mets uniquement un T-shirt ». Que représente le terme « Sinon » ?",
+                options: [
+                    "La condition à vérifier.",
+                    "L'action à réaliser si la condition est vraie.",
+                    "L'action alternative à réaliser si la condition est fausse.",
+                    "Une répétition de l'action."
+                ],
+                correctAnswer: 2,
+                feedback: {
+                    knowledge: "Le 'Sinon' (Else en programmation) gère le cas alternatif. En classe, modéliser des situations du quotidien avec des conditions permet aux élèves de développer leur capacité d'abstraction et de structurer leur pensée logique avant même de toucher à un logiciel."
+                }
+            },
+            {
+                type: 'mcq',
+                question: "Quelle est la définition exacte d'un programme informatique selon le cours ?",
+                options: [
+                    "C'est un schéma visuel représentant un problème complexe.",
+                    "C'est une suite d'instructions qui suit un algorithme afin de répondre à un problème.",
+                    "C'est la partie physique (matérielle) d'un ordinateur.",
+                    "C'est une suite aléatoire de commandes testées par la machine."
+                ],
+                correctAnswer: 1,
+                hint: "L'algorithme est l'idée, le programme en est l'application.",
+                feedback: {
+                    knowledge: "Le programme est la concrétisation de l'algorithme. Il est écrit dans un langage spécifique (comme le langage graphique Scratch) pour être exécuté par une machine (ordinateur, tablette, ou carte programmable). L'algorithme est universel, le programme dépend du langage choisi."
+                }
+            },
+            {
+                type: 'order',
+                question: "Ordonnez les étapes du cycle de développement d'un programme informatique avant son traitement par une carte programmable :",
+                items: [
+                    "Testé",
+                    "Mis au point",
+                    "Mémorisé (puis traité par la carte)",
+                    "Corrigé"
+                ],
+                correctOrder: [1, 0, 3, 2],
+                hint: "On conçoit d'abord, on vérifie si ça marche, on répare les erreurs, puis on l'envoie à la machine.",
+                feedback: {
+                    knowledge: "Le triptyque 'Mise au point -> Test -> Correction (Débogage)' est fondamental. Didactiquement, l'erreur a ici un statut positif : elle est une étape normale et nécessaire du développement. L'élève apprend par essais et erreurs successifs, développant ainsi sa persévérance."
+                }
+            },
+            {
+                type: 'mcq',
+                question: "Pourquoi privilégie-t-on les langages comme Scratch dans l'enseignement primaire et au collège ?",
+                options: [
+                    "Parce qu'ils ne nécessitent aucun algorithme préalable.",
+                    "Parce qu'ils sont textuels et préparent directement au langage professionnel C++.",
+                    "Parce qu'ils utilisent un langage graphique par blocs, plus simple à comprendre.",
+                    "Parce qu'ils ne génèrent jamais d'erreurs de logique."
+                ],
+                correctAnswer: 2,
+                hint: "L'aspect visuel de ces langages lève une barrière majeure pour les novices.",
+                feedback: {
+                    knowledge: "Les langages visuels par blocs (comme Scratch ou MakeCode) suppriment le risque d'erreurs de syntaxe (oubli de virgule, faute de frappe). Cela permet à l'élève de se concentrer exclusivement sur la logique algorithmique et la résolution de problème, ce qui est l'objectif principal des programmes."
+                }
+            },
+            {
+                type: 'order',
+                question: "Reconstituez l'algorithme permettant de faire clignoter un cœur sur un écran LED :",
+                items: [
+                    "Attendre une seconde (après le petit cœur)",
+                    "Allumer l'écran LED avec un grand cœur",
+                    "Répéter indéfiniment",
+                    "Allumer l'écran LED avec un petit cœur",
+                    "Attendre une seconde (après le grand cœur)"
+                ],
+                correctOrder: [2, 1, 4, 3, 0],
+                hint: "La notion de boucle englobe le tout. Ensuite, il faut afficher, faire une pause, changer l'affichage, et refaire une pause.",
+                feedback: {
+                    knowledge: "La boucle 'Répéter indéfiniment' (boucle infinie) est nécessaire pour l'effet de clignotement. L'oubli des instructions 'Attendre' est une erreur courante chez les élèves : sans pause, la machine exécute le changement si vite que l'œil humain ne perçoit pas le clignotement."
+                }
+            },
+            {
+                type: 'mcq',
+                question: "Dans l'exemple d'algorithme de révision, on trouve la structure : « Tant que je n'ai pas compris, Alors je relis... ». Quel concept de programmation cela illustre-t-il ?",
+                options: [
+                    "Une variable",
+                    "Une structure conditionnelle simple",
+                    "Une structure itérative (ou boucle) conditionnelle",
+                    "Une fonction"
+                ],
+                correctAnswer: 2,
+                hint: "L'action se répète sous une certaine condition.",
+                feedback: {
+                    knowledge: "La boucle 'Tant que' (While) est une itération conditionnelle. L'action est répétée en boucle jusqu'à ce que la condition d'arrêt (avoir compris) soit remplie. C'est un concept cognitif complexe à acquérir pour les élèves, souvent modélisé par des jeux de parcours ou de rôles."
+                }
+            },
+            {
+                type: 'mcq',
+                question: "Quelle est la finalité d'une carte programmable (type micro:bit) évoquée dans les documents ?",
+                options: [
+                    "Dessiner les blocs de l'algorithme.",
+                    "Mémoriser et traiter le programme informatique conçu par l'utilisateur.",
+                    "Remplacer l'ordinateur pour rédiger du texte.",
+                    "Traduire automatiquement un texte français en langage binaire sans programme."
+                ],
+                correctAnswer: 1,
+                hint: "La carte est le cerveau physique qui exécute le code.",
+                feedback: {
+                    knowledge: "La carte programmable (composant matériel / Hardware) mémorise et exécute (traite) le programme (composant logiciel / Software). Pour le CRPE, il est important de comprendre l'interaction entre le système réel (la carte, les LED, les capteurs) et le programme qui le pilote. L'informatique embarquée donne du sens et un aspect tangible à la programmation pour les élèves."
+                }
+            }
+        ];
+
+        // --- ÉTAT DE L'APPLICATION ---
+        const state = {
+            currentQuestionIndex: 0,
+            score: 0,
+            userAnswer: null, // Index de l'option ou tableau d'ordre
+            isValidated: false,
+            showHint: false
+        };
+
+        // --- ICONS SVG INLINES (Pour n'avoir aucun fichier externe) ---
+        const icons = {
+            bulb: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 inline mr-1"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.82 1.508-2.316a7.5 7.5 0 10-7.516 0c.85.496 1.508 1.333 1.508 2.316V18" /></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 inline mr-2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            cross: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 inline mr-2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`,
+            up: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" /></svg>`,
+            down: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>`
+        };
+
+        // --- FONCTIONS DE RENDU ---
+        
+        function render() {
+            const container = document.getElementById('app-container');
+            
+            // Écran de fin
+            if (state.currentQuestionIndex >= quizData.length) {
+                renderEndScreen(container);
+                return;
+            }
+
+            const questionData = quizData[state.currentQuestionIndex];
+            const progress = ((state.currentQuestionIndex) / quizData.length) * 100;
+
+            // Header de la question (Barre de progression)
+            let html = `
+                <div class="bg-blue-50 border-b border-blue-100 p-4 flex justify-between items-center">
+                    <span class="text-blue-800 font-semibold">Question ${state.currentQuestionIndex + 1} sur ${quizData.length}</span>
+                    <span class="text-sm font-medium text-blue-600">Score: ${state.score}</span>
+                </div>
+                <div class="w-full bg-gray-200 h-1.5">
+                    <div class="bg-blue-600 h-1.5 transition-all duration-300" style="width: ${progress}%"></div>
+                </div>
+                
+                <div class="p-6 md:p-8 slide-in">
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-800 mb-6">${questionData.question}</h2>
+            `;
+
+            // Rendu du type de question
+            if (questionData.type === 'mcq') {
+                html += renderMCQ(questionData);
+            } else if (questionData.type === 'order') {
+                html += renderOrder(questionData);
+            }
+
+            // Bouton Indice
+            if (!state.isValidated && questionData.hint) {
+                html += `
+                    <div class="mt-4">
+                        <button onclick="toggleHint()" class="text-sm text-blue-600 hover:text-blue-800 flex items-center transition-colors">
+                            ${icons.bulb} ${state.showHint ? 'Masquer l\'indice' : 'Demander un indice'}
+                        </button>
+                        ${state.showHint ? `<div class="mt-2 p-3 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-md text-sm fade-in">${questionData.hint}</div>` : ''}
+                    </div>
+                `;
+            }
+
+            // Feedback et Boutons d'action
+            html += renderFooterActions(questionData);
+            html += `</div>`; // Fin du padding
+            container.innerHTML = html;
+        }
+
+        function renderMCQ(data) {
+            let html = '<div class="space-y-3">';
+            data.options.forEach((option, index) => {
+                const isSelected = state.userAnswer === index;
+                let btnClasses = "w-full text-left p-4 rounded-lg border-2 transition-all duration-200 ";
+                
+                if (state.isValidated) {
+                    if (index === data.correctAnswer) {
+                        btnClasses += "bg-green-50 border-green-500 text-green-900 font-medium";
+                    } else if (isSelected) {
+                        btnClasses += "bg-red-50 border-red-500 text-red-900";
+                    } else {
+                        btnClasses += "bg-white border-slate-200 opacity-50 cursor-not-allowed";
+                    }
+                } else {
+                    btnClasses += isSelected 
+                        ? "bg-blue-50 border-blue-500 text-blue-900" 
+                        : "bg-white border-slate-200 hover:border-blue-300 hover:bg-slate-50 cursor-pointer";
+                }
+
+                html += `
+                    <button 
+                        ${state.isValidated ? 'disabled' : `onclick="selectOption(${index})"`}
+                        class="${btnClasses}"
+                    >
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center mr-3 flex-shrink-0 ${isSelected ? 'border-blue-500 bg-blue-500' : 'border-slate-300'} ${state.isValidated && index === data.correctAnswer ? '!border-green-500 !bg-green-500' : ''}">
+                                ${(isSelected || (state.isValidated && index === data.correctAnswer)) ? '<div class="w-2.5 h-2.5 bg-white rounded-full"></div>' : ''}
+                            </div>
+                            <span>${option}</span>
+                        </div>
+                    </button>
+                `;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function renderOrder(data) {
+            // Initialiser l'ordre si non fait
+            if (!state.userAnswer || !Array.isArray(state.userAnswer)) {
+                // Créer un tableau de l'ordre actuel [0, 1, 2, ...]
+                state.userAnswer = data.items.map((_, i) => i);
+            }
+
+            let html = '<div class="space-y-2 mb-2"><p class="text-sm text-slate-500 italic mb-4">Utilisez les flèches pour définir le bon ordre de haut en bas.</p>';
+            
+            state.userAnswer.forEach((itemOriginalIndex, currentIndex) => {
+                const itemText = data.items[itemOriginalIndex];
+                
+                // Détermination des couleurs après validation
+                let statusClass = "bg-white border-slate-200";
+                let badgeHtml = `<span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded mr-3">${currentIndex + 1}</span>`;
+
+                if (state.isValidated) {
+                    const isCorrectPosition = data.correctOrder[currentIndex] === itemOriginalIndex;
+                    if (isCorrectPosition) {
+                        statusClass = "bg-green-50 border-green-500 text-green-900";
+                        badgeHtml = `<span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded mr-3">${icons.check.replace('w-6 h-6', 'w-3 h-3')}</span>`;
+                    } else {
+                        statusClass = "bg-red-50 border-red-500 text-red-900";
+                        badgeHtml = `<span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded mr-3">${icons.cross.replace('w-6 h-6', 'w-3 h-3')}</span>`;
+                    }
+                }
+
+                html += `
+                    <div class="flex items-center p-3 rounded-lg border-2 transition-all ${statusClass}">
+                        ${badgeHtml}
+                        <span class="flex-grow">${itemText}</span>
+                        ${!state.isValidated ? `
+                            <div class="flex flex-col gap-1 ml-2">
+                                <button onclick="moveItem(${currentIndex}, -1)" class="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 disabled:opacity-30 disabled:cursor-not-allowed" ${currentIndex === 0 ? 'disabled' : ''}>
+                                    ${icons.up}
+                                </button>
+                                <button onclick="moveItem(${currentIndex}, 1)" class="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 disabled:opacity-30 disabled:cursor-not-allowed" ${currentIndex === state.userAnswer.length - 1 ? 'disabled' : ''}>
+                                    ${icons.down}
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            // Afficher la correction complète si faux
+            if (state.isValidated && !isOrderCorrect(data)) {
+                 html += `<div class="mt-4 p-4 bg-gray-100 rounded-lg border border-gray-300 fade-in">
+                            <h4 class="font-bold text-gray-700 mb-2">Bon ordre attendu :</h4>
+                            <ol class="list-decimal list-inside text-sm text-gray-600 space-y-1">
+                                ${data.correctOrder.map(idx => `<li>${data.items[idx]}</li>`).join('')}
+                            </ol>
+                          </div>`;
+            }
+
+            return html;
+        }
+
+        function renderFooterActions(data) {
+            let html = `<div class="mt-8 pt-6 border-t border-slate-100">`;
+            
+            if (!state.isValidated) {
+                const canValidate = state.userAnswer !== null;
+                html += `
+                    <button 
+                        onclick="validateAnswer()" 
+                        class="w-full md:w-auto px-6 py-3 rounded-lg font-semibold text-white transition-all ${canValidate ? 'bg-blue-600 hover:bg-blue-700 shadow-md' : 'bg-slate-300 cursor-not-allowed'}"
+                        ${!canValidate ? 'disabled' : ''}
+                    >
+                        Valider ma réponse
+                    </button>
+                `;
+            } else {
+                // Affichage du Feedback
+                let isCorrect = false;
+                if (data.type === 'mcq') isCorrect = state.userAnswer === data.correctAnswer;
+                if (data.type === 'order') isCorrect = isOrderCorrect(data);
+
+                const feedbackBg = isCorrect ? 'bg-green-100 border-green-500 text-green-900' : 'bg-orange-50 border-orange-400 text-orange-900';
+                const feedbackIcon = isCorrect ? icons.check : icons.cross;
+                const feedbackTitle = isCorrect ? 'Excellente réponse !' : 'Oups, ce n\'est pas tout à fait ça.';
+
+                html += `
+                    <div class="p-5 mb-6 rounded-lg border-l-4 ${feedbackBg} fade-in">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-0.5">${feedbackIcon}</div>
+                            <div class="ml-3">
+                                <h3 class="text-lg font-bold mb-2">${feedbackTitle}</h3>
+                                <p class="text-sm leading-relaxed"><strong class="font-semibold block mb-1">Point didactique CRPE :</strong> ${data.feedback.knowledge}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button 
+                            onclick="nextQuestion()" 
+                            class="w-full md:w-auto px-6 py-3 bg-blue-800 hover:bg-blue-900 text-white rounded-lg font-semibold shadow-md transition-all flex items-center justify-center"
+                        >
+                            ${state.currentQuestionIndex === quizData.length - 1 ? 'Voir mes résultats' : 'Question suivante'} 
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 ml-2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                        </button>
+                    </div>
+                `;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        function renderEndScreen(container) {
+            const percentage = Math.round((state.score / quizData.length) * 100);
+            let message = "";
+            let color = "text-blue-600";
+            
+            if (percentage >= 80) {
+                message = "Félicitations ! Vous maîtrisez parfaitement les notions d'algorithmique et de programmation pour le CRPE.";
+                color = "text-green-600";
+            } else if (percentage >= 50) {
+                message = "Bon travail. Vous avez les bases, mais quelques révisions sur la didactique de la technologie seraient utiles.";
+                color = "text-yellow-600";
+            } else {
+                message = "Ne vous découragez pas. Relisez bien les documents sur les différences entre algorithme et programme, c'est essentiel pour le concours.";
+                color = "text-red-600";
+            }
+
+            container.innerHTML = `
+                <div class="p-10 text-center fade-in">
+                    <div class="mb-6 inline-flex items-center justify-center w-24 h-24 rounded-full bg-blue-50 border-4 border-blue-100">
+                        <span class="text-3xl font-bold ${color}">${state.score}/${quizData.length}</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Entraînement terminé !</h2>
+                    <p class="text-lg text-slate-600 mb-8">${message}</p>
+                    
+                    <button onclick="restartQuiz()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold shadow-md transition-all">
+                        Recommencer l'entraînement
+                    </button>
+                </div>
+            `;
+        }
+
+        // --- ACTIONS UTILISATEUR ---
+
+        function selectOption(index) {
+            if (state.isValidated) return;
+            state.userAnswer = index;
+            render();
+        }
+
+        function moveItem(currentIndex, direction) {
+            if (state.isValidated) return;
+            const newIndex = currentIndex + direction;
+            if (newIndex < 0 || newIndex >= state.userAnswer.length) return;
+
+            // Échanger les valeurs dans le tableau
+            const temp = state.userAnswer[currentIndex];
+            state.userAnswer[currentIndex] = state.userAnswer[newIndex];
+            state.userAnswer[newIndex] = temp;
+            
+            render();
+        }
+
+        function toggleHint() {
+            state.showHint = !state.showHint;
+            render();
+        }
+
+        function isOrderCorrect(data) {
+            if (!state.userAnswer || state.userAnswer.length !== data.correctOrder.length) return false;
+            return state.userAnswer.every((val, index) => val === data.correctOrder[index]);
+        }
+
+        function validateAnswer() {
+            const data = quizData[state.currentQuestionIndex];
+            state.isValidated = true;
+
+            let isCorrect = false;
+            if (data.type === 'mcq') {
+                isCorrect = state.userAnswer === data.correctAnswer;
+            } else if (data.type === 'order') {
+                isCorrect = isOrderCorrect(data);
+            }
+
+            if (isCorrect) {
+                state.score += 1;
+            }
+
+            render();
+        }
+
+        function nextQuestion() {
+            state.currentQuestionIndex += 1;
+            state.userAnswer = null;
+            state.isValidated = false;
+            state.showHint = false;
+            render();
+        }
+
+        function restartQuiz() {
+            state.currentQuestionIndex = 0;
+            state.score = 0;
+            state.userAnswer = null;
+            state.isValidated = false;
+            state.showHint = false;
+            render();
+        }
+
+        // --- INITIALISATION ---
+        window.onload = render;
+
+    </script>
+</body>
+</html>
